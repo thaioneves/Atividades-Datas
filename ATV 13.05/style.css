@@ -1,0 +1,134 @@
+*{
+font-family: 'Oswald',sans-serif;
+box-sizing: border-box;/*modelo de caixa*/
+
+}
+body{
+    
+    height: 100vh;/*Viewport Height,Altura vai conter 100% do tamanho*/
+    margin: 0px;/*a margem nao precisa por já existir*/
+    display: grid;/*inserir grade no body*/
+    grid-template-rows: 120px 1fr 60px;/* irá criar 3 linhas e apena do meio
+    irá redimencionar*/
+    grid-template-columns:1fr; /*terá apenas uma coluna ocupando a tela
+    inteira*/
+    /* dizer onde irá cada parte*/
+    grid-template-areas: 
+    "cabecalho" 
+    "principal" 
+    "rodape";
+    
+}
+.cabecalho{
+grid-area: cabecalho;/* se referindo a parte cabecalho*/
+background-color:darkgreen;
+color: white;
+/*organizar*/ 
+display: flex; /* https://www.chiefofdesign.com.br/css-flexbox/ */
+flex-direction: column; /* independente das suas dimensões eles 
+sempre manterão um layout flexível dentro do seu elemento,
+ reorganizando-se e acordo com a necessidade.
+ https://www.devmedia.com.br/css3-flexbox-funcionamento-e-propriedades/29532 */
+justify-content: center;/* Alinha os itens flex no container de acordo com a direção.
+https://origamid.com/projetos/flexbox-guia-completo/*/
+align-items: center; /* A propriedade align-self estabelece o alinhamento de um certo item dentro do bloco que o contém. 
+https://developer.mozilla.org/pt-BR/docs/Web/CSS/align-items*/
+padding-bottom: 10px;/*Aumentar o espaço*/
+z-index: 1;/* Para aparecer o box-shadow*/
+box-shadow: box-shadow: 2px 13px 5px 0px rgba(56,49,56,1);;/* https://www.cssmatic.com/box-shadow*/
+
+}
+.cabecalho > H1{
+    margin: 0px;
+    font-weight: 300;/*Espessura da fonte*/
+    font-size: 2.8rem;/*tamanho da fonte*/
+
+}
+.cabecalho > H2{
+    margin: 0px;
+    font-weight: 200;
+    font-size: 1.6rem;
+
+}
+.principal{
+    grid-area: principal;
+    height:calc(100gfr-180px);/* está retirando o tamanho do 
+    header e do footer*/
+    background-color: #f0f0f0;
+    padding: 20px; /* Para nao ficar grudado na borda*/
+
+}
+.cont{
+ 
+    position: relative;/*Posição relativa*/
+    height: 100%;/*Altura 100%*/
+    overflow-y: scroll;/*Se o conteúdo for maior que a área
+    vai colocar um scroll apenas nessa area*/
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0px 0px 25px 0px rgba(0, 0, 0, 0.2);
+    
+}
+.rodape{
+    grid-area: rodape;
+    background-color: #fff;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-size: 1.2rem;
+    padding-bottom: 20px;
+    color:#444;
+}
+
+.modulos{
+display: flex;/*Todos os elementos fiquem na mesma linha*/
+flex-wrap: wrap;/*Quebrar  a  linha*/
+justify-content: space-around;/*espaço em cada um dos elementos*/
+
+}
+.modulo{
+    flex-basis:32%;/*largura do elemento*/
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+.modulo >h3{
+    margin: 0px;
+    color:#fff;
+    font-weight: 300;
+    font-size: 1.5rem;
+    padding:10px 20px;
+    background-color: darkgreen;
+
+}
+.modulo > ul{
+    margin:0px;
+    padding: 10px;
+    list-style: none;
+}
+.modulo > ul > li{
+    padding: 7px;
+    font-size: 1.2rem;
+    cursor:pointer;
+    
+}
+.modulo > ul > li > a{
+    display: flex;
+    text-decoration: nome;
+    color:#222;
+}
+.modulo > ul > li:hover{
+    background-color: #EEE;
+}
+.modulo.verde{
+    border:2px solid #4caf50
+}
+.modulo.verde>h3{
+    background-color: #4caf50;
+}
+
+.modulo.azul{
+    border:2px solid yellowgreen;
+}
+.modulo.azul>h3{
+    background-color: yellowgreen;
+}
